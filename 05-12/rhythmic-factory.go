@@ -63,7 +63,7 @@ func solveTask1(input string) int {
 func solveTask2(input string) int {
 	operations := strings.Fields(input)
 	cache := make(map[int]bool)
-	dfs_no_limit(operations, 0, cache)
+	dfsNoLimit(operations, 0, cache)
 	ret := 0
 	for val := range cache {
 		ret += val
@@ -71,25 +71,25 @@ func solveTask2(input string) int {
 	return ret
 }
 
-func dfs(operations []string, num_op int, acc int, cache map[int]bool, max_op int) {
-	if num_op == max_op {
+func dfs(operations []string, numOp int, acc int, cache map[int]bool, maxOp int) {
+	if numOp == maxOp {
 		return
 	}
 
 	for _, operation := range operations {
 		displayed_num := doOperation(operation, acc)
 		cache[displayed_num] = true
-		dfs(operations, num_op + 1, displayed_num, cache, max_op)
+		dfs(operations, numOp + 1, displayed_num, cache, maxOp)
 	}
 }
 
-func dfs_no_limit(operations []string, acc int, cache map[int]bool) {
+func dfsNoLimit(operations []string, acc int, cache map[int]bool) {
 	for _, operation := range operations {
 		displayed_num := doOperation(operation, acc)
 		displayed_str := strconv.Itoa(displayed_num)
 		if len(displayed_str) < 5 && !cache[displayed_num] {
 			cache[displayed_num] = true
-			dfs_no_limit(operations, displayed_num, cache)
+			dfsNoLimit(operations, displayed_num, cache)
 		}
 	}
 }
