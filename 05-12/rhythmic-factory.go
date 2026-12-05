@@ -1,64 +1,24 @@
 package main
 
 import (
-	"bufio"
-	"fmt"
-	"os"
+	"advent_of_code/lib"
 	"regexp"
 	"strconv"
 	"strings"
-	"flag"
+)
+
+var (
+	appendRegex  = regexp.MustCompile(`^\[(\d+)\]$`)
+	mulRegex     = regexp.MustCompile(`^\[\*(\d+)\]$`)
+	divRegex     = regexp.MustCompile(`^\[/(\d+)\]$`)
+	replaceRegex = regexp.MustCompile(`^\[(\d+)->(\d+)\]$`)
 )
 
 func main() {
-		task := 1
-
-		flag.Func("task", "Which task to run (1 or 2)", func(s string) error {
-		switch s {
-		case "1":
-			task = 1
-		case "2":
-			task = 2
-		default:
-			return fmt.Errorf("task must be either 1 or 2")
-		}
-		return nil
-	})
-
-	flag.Parse()
-	
-	file, err := os.Open("input.txt")
-	if err != nil {
-		panic(err)
-	}
-	defer file.Close()
-
-	scanner := bufio.NewScanner(file)
-	var possible_input_string strings.Builder
-	for scanner.Scan() {
-		possible_input_string.WriteString(scanner.Text())
-	}
-
-	if err := scanner.Err(); err != nil {
-		panic(err)
-	}
-	possible_inputs := strings.Fields(possible_input_string.String())
-
-	if task == 1 {
-		fmt.Println(solveTask1(possible_inputs))
-	} else {
-		fmt.Println(solveTask2(possible_inputs))
-	}
-	
+	lib.Solve("input.txt", solveTask1, solveTask2)
 }
 
 func doOperation(input string, number int) int {
-	var (
-    appendRegex  = regexp.MustCompile(`^\[(\d+)\]$`)
-    mulRegex     = regexp.MustCompile(`^\[\*(\d+)\]$`)
-    divRegex     = regexp.MustCompile(`^\[/(\d+)\]$`)
-    replaceRegex = regexp.MustCompile(`^\[(\d+)->(\d+)\]$`)
-	)
 	ret := number
 	if matches := appendRegex.FindStringSubmatch(input); matches != nil {
 		// Append
@@ -74,9 +34,9 @@ func doOperation(input string, number int) int {
 	} else if matches := replaceRegex.FindStringSubmatch(input); matches != nil {
 		// Replace
 		ret, _ = strconv.Atoi(strings.ReplaceAll(
-    	strconv.Itoa(ret),
-    	matches[1],
-    	matches[2],
+			strconv.Itoa(ret),
+			matches[1],
+			matches[2],
 		))
 	} else if input == "[oct]" {
 		ret, _ = strconv.Atoi(strconv.FormatInt(int64(ret), 8))
@@ -89,7 +49,8 @@ func doOperation(input string, number int) int {
 	return ret
 }
 
-func solveTask1(operations []string) int {
+func solveTask1(input string) int {
+	operations := strings.Fields(input)
 	cache := make(map[int]bool)
 	dfs(operations, 0, 0, cache, 3)
 	ret := 0
@@ -99,7 +60,8 @@ func solveTask1(operations []string) int {
 	return ret
 }
 
-func solveTask2(operations []string) int {
+func solveTask2(input string) int {
+	operations := strings.Fields(input)
 	cache := make(map[int]bool)
 	dfs_no_limit(operations, 0, cache)
 	ret := 0
@@ -118,7 +80,7 @@ func dfs(operations []string, num_op int, acc int, cache map[int]bool, max_op in
 		displayed_num := doOperation(operation, acc)
 		cache[displayed_num] = true
 		dfs(operations, num_op + 1, displayed_num, cache, max_op)
-	}	
+	}
 }
 
 func dfs_no_limit(operations []string, acc int, cache map[int]bool) {
@@ -131,4 +93,3 @@ func dfs_no_limit(operations []string, acc int, cache map[int]bool) {
 		}
 	}
 }
-
