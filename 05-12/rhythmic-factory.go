@@ -7,9 +7,26 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"flag"
 )
 
 func main() {
+		task := 1
+
+		flag.Func("task", "Which task to run (1 or 2)", func(s string) error {
+		switch s {
+		case "1":
+			task = 1
+		case "2":
+			task = 2
+		default:
+			return fmt.Errorf("task must be either 1 or 2")
+		}
+		return nil
+	})
+
+	flag.Parse()
+	
 	file, err := os.Open("input.txt")
 	if err != nil {
 		panic(err)
@@ -27,7 +44,12 @@ func main() {
 	}
 	possible_inputs := strings.Fields(possible_input_string.String())
 
-	fmt.Println(solveTask1(possible_inputs))
+	if task == 1 {
+		fmt.Println(solveTask1(possible_inputs))
+	} else {
+		fmt.Println(solveTask2(possible_inputs))
+	}
+	
 }
 
 func doOperation(input string, number int) int {
@@ -77,6 +99,16 @@ func solveTask1(operations []string) int {
 	return ret
 }
 
+func solveTask2(operations []string) int {
+	cache := make(map[int]bool)
+	dfs_no_limit(operations, 0, cache)
+	ret := 0
+	for val := range cache {
+		ret += val
+	}
+	return ret
+}
+
 func dfs(operations []string, num_op int, acc int, cache map[int]bool, max_op int) {
 	if num_op == max_op {
 		return
@@ -87,5 +119,16 @@ func dfs(operations []string, num_op int, acc int, cache map[int]bool, max_op in
 		cache[displayed_num] = true
 		dfs(operations, num_op + 1, displayed_num, cache, max_op)
 	}	
+}
+
+func dfs_no_limit(operations []string, acc int, cache map[int]bool) {
+	for _, operation := range operations {
+		displayed_num := doOperation(operation, acc)
+		displayed_str := strconv.Itoa(displayed_num)
+		if len(displayed_str) < 5 && !cache[displayed_num] {
+			cache[displayed_num] = true
+			dfs_no_limit(operations, displayed_num, cache)
+		}
+	}
 }
 
