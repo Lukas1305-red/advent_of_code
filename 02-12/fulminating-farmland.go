@@ -1,9 +1,13 @@
 package main
 
 import (
-	"flag"
+	"advent_of_code/lib"
 	"fmt"
 )
+
+func main() {
+	lib.Solve("input.txt", solveTask1, solveTask2)
+}
 
 func getColorValue(color rune) int {
 	colorMap := map[rune]int{
@@ -64,33 +68,4 @@ func solveTask2(input string) int {
 		}
 	} 
 	return ret
-}
-
-func main() {
-	var input string
-	task := 1
-
-	flag.StringVar(&input, "input", "roygbv", "Robot's program input")
-
-	flag.Func("task", "Which task to run (1 or 2)", func(s string) error {
-    switch s {
-    case "1":
-      task = 1
-    case "2":
-      task = 2
-    default:
-      return fmt.Errorf("task must be either 1 or 2")
-    }
-    return nil
-	})
-
-	flag.Parse()
-
-	if task == 1 {
-		ret := solveTask1(input)
-		fmt.Println(ret)
-	} else {
-		ret := solveTask2(input)
-		fmt.Println(ret)
-	}
 }
