@@ -1,29 +1,16 @@
 package main
 
 import (
-	"bufio"
-	"flag"
-	"fmt"
-	"os"
+	"advent_of_code/lib"
+	"strings"
 )
 
-func solveTask1() {
-	file, err := os.Open("input.txt")
-	if err != nil {
-		panic(err)
-	}
-	defer file.Close()
+func main() {
+	lib.Solve("input.txt", solveTask1, solveTask2)
+}
 
-	scanner := bufio.NewScanner(file)
-	forest := [][]byte{}
-
-	for scanner.Scan() {
-		forest = append(forest, []byte(scanner.Text()))
-	}
-
-	if err := scanner.Err(); err != nil {
-		panic(err)
-	}
+func solveTask1(input string) int {
+	forest := getForestFromInput(input)
 
 	ret := 0
 
@@ -42,26 +29,11 @@ func solveTask1() {
 			}
 		}
 	}
-	fmt.Println("Number of trees in the forest: ", ret)
+	return ret
 }
 
-func solveTask2() {
-	file, err := os.Open("input.txt")
-	if err != nil {
-		panic(err)
-	}
-	defer file.Close()
-
-	scanner := bufio.NewScanner(file)
-	forest := [][]byte{}
-
-	for scanner.Scan() {
-		forest = append(forest, []byte(scanner.Text()))
-	}
-
-	if err := scanner.Err(); err != nil {
-		panic(err)
-	}
+func solveTask2(input string) int {
+	forest := getForestFromInput(input)
 
 	ret := 0
 
@@ -104,31 +76,14 @@ func solveTask2() {
 			}
 		}
 	}
-	fmt.Println("Number of trees in the forest: ", ret)
+	return ret
 }
 
-func main() {
-	task := 1
+func getForestFromInput(input string) [][]byte {
+	forest := [][]byte{}
 
-	flag.Func("task", "Which task to run (1 or 2)", func(s string) error {
-		switch s {
-		case "1":
-			task = 1
-		case "2":
-			task = 2
-		default:
-			return fmt.Errorf("task must be either 1 or 2")
-		}
-		return nil
-	})
-
-	flag.Parse()
-
-	if task == 1 {
-		fmt.Println("Task 1")
-		solveTask1()
-	} else {
-		fmt.Println("Task 2")
-		solveTask2()
+	for _, line := range strings.Fields(input) {
+		forest = append(forest, []byte(line))
 	}
+	return forest
 }
