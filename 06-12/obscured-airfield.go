@@ -95,17 +95,6 @@ func solveTask2(input string) string {
 	return "not found"
 }
 
-func abs(x int) int {
-	if x < 0 {
-		return -x
-	}
-	return x
-}
-
-func manhattanDistance(p1, p2 [2]int) int {
-  return abs(p1[0]-p2[0]) + abs(p1[1]-p2[1])
-}
-
 func getCorners(graph map[string][]string) [4]string {
 	corners := [4]string{}
 	idx := 0
