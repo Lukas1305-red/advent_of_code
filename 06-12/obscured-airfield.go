@@ -3,8 +3,8 @@ package main
 import (
 	"advent_of_code/lib"
 	"regexp"
-	"strings"
 	"strconv"
+	"strings"
 )
 
 func main() {
@@ -40,11 +40,11 @@ func solveTask1(input string) string {
 
 func getRelativeCoord(
 	graph map[string][]string,
-	id string, 
-	a string, 
-	b string, 
+	id string,
+	a string,
+	b string,
 	L int,
-	) [2]int {
+) [2]int {
 	dA := shortestPathBfs(graph, id, a)
 	dB := shortestPathBfs(graph, id, b)
 
@@ -126,7 +126,7 @@ func shortestPathBfs(graph map[string][]string, start string, goal string) int {
 	queue := []string{}
 	queue = append(queue, start)
 	visited := map[string]bool{start: true}
-  distances := map[string]int{start: 0}
+	distances := map[string]int{start: 0}
 	for len(queue) > 0 {
 		nodeId := queue[0]
 		queue = queue[1:]

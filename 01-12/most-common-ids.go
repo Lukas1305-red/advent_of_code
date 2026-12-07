@@ -13,14 +13,14 @@ func main() {
 func solveTask1(input string) int {
 	m := getMapFromInput(input)
 	mostCommonIds := getSolution(m, true)
-	
+
 	return getOutput(mostCommonIds)
 }
 
 func solveTask2(input string) int {
 	m := getMapFromInput(input)
 	mostCommonIds := getSolution(m, false)
-	
+
 	return getOutput(mostCommonIds)
 }
 
@@ -50,11 +50,11 @@ func getSolution(m map[string]int, mostCommon bool) [3]string {
 	ret := [3]string{}
 
 	for id := range m {
-    for i := 0; i < len(ret); i++ {
-      if ret[i] == "" || (mostCommon && m[id] > m[ret[i]]) || (!mostCommon && m[id] < m[ret[i]]) {
-          id, ret[i] = ret[i], id
-      }
-    }
+		for i := 0; i < len(ret); i++ {
+			if ret[i] == "" || (mostCommon && m[id] > m[ret[i]]) || (!mostCommon && m[id] < m[ret[i]]) {
+				id, ret[i] = ret[i], id
+			}
+		}
 	}
 
 	return ret

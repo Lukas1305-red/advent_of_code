@@ -11,12 +11,12 @@ func main() {
 
 func getColorValue(color rune) int {
 	colorMap := map[rune]int{
-		'r' : 0,
-		'o' : 1,
-		'y' : 2,
-		'g' : 3,
-		'b' : 4,
-		'v' : 5,
+		'r': 0,
+		'o': 1,
+		'y': 2,
+		'g': 3,
+		'b': 4,
+		'v': 5,
 	}
 	return colorMap[color]
 }
@@ -51,7 +51,7 @@ func solveTask2(input string) int {
 		ret += 6 * counter[color]
 		fmt.Println("Current distance: ", ret)
 		offset := 5
-		for j := i+1; j < len(order); j++ {
+		for j := i + 1; j < len(order); j++ {
 			next_color := order[j]
 			if counter[next_color] > 0 {
 				fmt.Println("Next color: ", next_color)
@@ -66,6 +66,6 @@ func solveTask2(input string) int {
 				i = j - 1
 			}
 		}
-	} 
+	}
 	return ret
 }

@@ -79,7 +79,7 @@ func dfs(operations []string, numOp int, acc int, cache map[int]bool, maxOp int)
 	for _, operation := range operations {
 		displayed_num := doOperation(operation, acc)
 		cache[displayed_num] = true
-		dfs(operations, numOp + 1, displayed_num, cache, maxOp)
+		dfs(operations, numOp+1, displayed_num, cache, maxOp)
 	}
 }
 
