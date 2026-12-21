@@ -35,7 +35,21 @@ func solveTask1(input string) int {
 }
 
 func solveTask2(input string) int {
-	return 0
+	mainBoard := getMainBoardFromInput(input)
+	deduceTraceShapes(mainBoard)
+	closeCircuit(mainBoard)
+	return computePrintTime(mainBoard)
+}
+
+func closeCircuit(mainBoard [][]byte) {
+	// Use Backtracking
+	// If encountering a dot, get all candidate shapes
+	// Then copy the mainBoard and run a recursion; continue closeCircuit for that shape
+	// Recursion stop conditions:
+	//     no valid candidates left (failed)
+	//     the circuit is closed and does not cover the whole mainBoard (failed)
+	//     neighboring tiles are not compatible (failed)
+	//     no damaged tiles remain (success)
 }
 
 func deduceTraceShapes(mainBoard [][]byte) {
